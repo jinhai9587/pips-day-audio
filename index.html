@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pip's Day · 皮普的一天 — 12 篇朗读</title>
+<style>
+  :root{
+    --cream:#FFF7E9; --ink:#2B2B2B; --orange:#F26B21; --teal:#1E9E8E; --line:#EADFCB;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       -webkit-text-size-adjust:100%}
+  header{padding:28px 20px 10px;text-align:center}
+  h1{margin:0;font-size:22px;letter-spacing:.5px}
+  .sub{margin-top:6px;font-size:13px;color:#7A6A55}
+  .tip{margin:14px auto 0;max-width:560px;font-size:13px;line-height:1.7;
+       background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}
+  main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;
+        padding:14px 14px 12px;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:10px}
+  .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;
+      font-size:14px;display:flex;align-items:center;justify-content:center}
+  .t{flex:1 1 auto;min-width:0}
+  .t b{display:block;font-size:15px;line-height:1.3}
+  .t span{display:block;font-size:12px;color:#8A7A64;margin-top:2px}
+  .play{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--orange);
+        color:#fff;font-size:16px;cursor:pointer}
+  .play:active{transform:scale(.96)}
+  audio{width:100%;margin-top:10px;display:none}
+  .card.on audio{display:block}
+  .words{margin-top:8px;font-size:12px;color:#7A6A55}
+  footer{text-align:center;font-size:12px;color:#9A8A74;padding:0 16px 30px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pip's Day · 皮普的一天</h1>
+  <div class="sub">12 篇朗读 · 中文慢读两遍 + 英文一遍 · Ages 4–7</div>
+  <div class="tip">用法：先点一下播放，让孩子跟着第一遍慢慢读；第二遍试着一起读；最后听一遍英文。每篇不到半分钟，一天一篇刚刚好。</div>
+</header>
+<main id="list"></main>
+<footer>Volume 3 Companion · 与练习册配套使用<br />音频可在手机、平板和电脑上直接播放，无需登录。</footer>
+<script>
+const S=[
+ {n:"01",zh:"我醒了",en:"I wake up",w:"床 chuáng · 窗 chuāng · 光 guāng"},
+ {n:"02",zh:"该吃饭了",en:"Time to eat",w:"桌 zhuō · 椅 yǐ · 碗 wǎn · 饭 fàn"},
+ {n:"03",zh:"我找到一本书",en:"I find a book",w:"书 shū · 笔 bǐ · 纸 zhǐ"},
+ {n:"04",zh:"穿衣服",en:"Getting dressed",w:"衣 yī · 裤 kù · 鞋 xié"},
+ {n:"05",zh:"我的小妹妹",en:"My little sister",w:"帽 mào · 袜 wà · 裙 qún"},
+ {n:"06",zh:"窗边的灯",en:"A lamp by the window",w:"灯 dēng · 风 fēng · 雪 xuě"},
+ {n:"07",zh:"热汤",en:"Hot soup",w:"汤 tāng · 菜 cài · 肉 ròu"},
+ {n:"08",zh:"一杯茶",en:"A cup of tea",w:"茶 chá · 奶 nǎi · 糖 táng · 杯 bēi"},
+ {n:"09",zh:"蛋、面、饼",en:"Egg, noodles, cake",w:"蛋 dàn · 面 miàn · 饼 bǐng"},
+ {n:"10",zh:"过桥",en:"Over the bridge",w:"车 chē · 路 lù · 桥 qiáo · 水 shuǐ"},
+ {n:"11",zh:"拿、抱、推",en:"Carry, hug, push",w:"拿 ná · 抱 bào · 推 tuī"},
+ {n:"12",zh:"星、夏、冬",en:"Stars, summer, winter",w:"星 xīng · 夏 xià · 冬 dōng · 冰 bīng"}
+];
+const list=document.getElementById('list');
+S.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='card'; d.id='s'+s.n;
+  d.innerHTML=`<div class="row"><div class="no">${i+1}</div>
+    <div class="t"><b>${s.zh}</b><span>${s.en}</span></div>
+    <button class="play" aria-label="播放">▶</button></div>
+    <audio preload="none" src="story${s.n}.mp3"></audio>
+    <div class="words">${s.w}</div>`;
+  const a=d.querySelector('audio'), b=d.querySelector('.play');
+  b.onclick=()=>{
+    if(a.paused){document.querySelectorAll('audio').forEach(x=>{if(x!==a){x.pause();x.closest('.card').classList.remove('on')}});
+      a.closest('.card').classList.add('on'); a.play(); b.textContent='❚❚';}
+    else{a.pause(); b.textContent='▶';}
+  };
+  a.onended=()=>{b.textContent='▶';};
+  list.appendChild(d);
+});
+</script>
+</body>
+</html>
+
